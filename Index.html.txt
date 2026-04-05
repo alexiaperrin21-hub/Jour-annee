@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Jour de l'année</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 80px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+        }
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #0077cc;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📅 Numéro du jour dans l'année</h1>
+
+    <p>Choisissez une date :</p>
+    <input type="date" id="dateInput">
+
+    <br>
+
+    <button onclick="calculerJour()">Calculer</button>
+
+    <div id="result"></div>
+
+    <script>
+        function calculerJour() {
+            const input = document.getElementById("dateInput").value;
+
+            if (!input) {
+                document.getElementById("result").innerText = "Veuillez choisir une date.";
+                return;
+            }
+
+            const date = new Date(input);
+            const debutAnnee = new Date(date.getFullYear(), 0, 1);
+
+            const diff = date - debutAnnee;
+            const jour = Math.floor(diff / (1000 * 60 * 60 * 24)) + 1;
+
+            document.getElementById("result").innerText =
+                "👉 C'est le jour numéro " + jour + " de l'année.";
+        }
+    </script>
+
+</body>
+</html>
